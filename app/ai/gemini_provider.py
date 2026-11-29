@@ -22,9 +22,9 @@ class GeminiProvider:
             raise AIUnavailable("GEMINI_API_KEY is not set.")
         self.models = [m.strip() for m in model.split(",") if m.strip()]
         self.model = self.models[0]
-        # 20 seconds per model and no hidden retries: fall through to the next model instead of hanging
+        # 35 seconds per model and no hidden retries: fall through to the next model instead of hanging
         self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(
-            timeout=20_000, retry_options=types.HttpRetryOptions(attempts=1)))
+            timeout=35_000, retry_options=types.HttpRetryOptions(attempts=1)))
 
     def generate(self, system: str, user: str) -> Answer:
         last_error: Exception | None = None

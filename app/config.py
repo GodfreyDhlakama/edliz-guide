@@ -39,7 +39,7 @@ class Settings:
     # AI provider: "gemini" (free tier) or "claude"
     ai_provider: str = os.environ.get("AI_PROVIDER", "gemini").strip().lower()
     gemini_api_key: str = os.environ.get("GEMINI_API_KEY", "")
-    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite")
+    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.5-flash")
     anthropic_api_key: str = os.environ.get("ANTHROPIC_API_KEY", "")
     claude_model: str = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
     # Questions per user per hour sent to the AI (protects the free quota / budget)
