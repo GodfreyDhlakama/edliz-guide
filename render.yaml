@@ -1,0 +1,35 @@
+# Render Blueprint: Render reads this file when you create the service with "New > Blueprint".
+services:
+  - type: web
+    name: edliz-guide
+    runtime: python
+    plan: free
+    region: frankfurt # Render's closest region to Zimbabwe
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true # Render creates a random secret
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: PUBLIC_ACCESS
+        value: "false" # login required until MoHCC permission to publish is confirmed
+      - key: AI_PROVIDER
+        value: gemini # change to "claude" to switch
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: CLAUDE_MODEL
+        value: claude-opus-5-5
+      - key: AI_HOURLY_LIMIT
+        value: "30"
+      # Values you type into the Render dashboard (kept out of the code):
+      - key: APP_USERS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

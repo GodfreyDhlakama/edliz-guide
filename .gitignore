@@ -1,0 +1,13 @@
+# secrets and local accounts - never commit
+.env
+users.local.json
+
+# the EDLIZ PDF itself is not committed (the app uses data/edliz.db built from it)
+*.pdf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+pip_*.log

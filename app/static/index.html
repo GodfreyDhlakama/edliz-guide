@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EDLIZ Clinical Guide</title>
+  <meta name="description" content="Search and ask the Essential Medicines List and Standard Treatment Guidelines for Zimbabwe (EDLIZ 2025).">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="EDLIZ Clinical Guide home">
+      <img src="/static/icon.svg" alt="" width="32" height="32">
+      <span class="brand-text"><strong>EDLIZ</strong> Clinical Guide</span>
+    </a>
+    <form class="topsearch" role="search" id="top-search">
+      <label for="top-q" class="sr-only">Search EDLIZ</label>
+      <input id="top-q" type="search" placeholder="Search conditions, medicines, doses…" autocomplete="off" maxlength="200">
+      <button class="btn btn-icon" type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <div class="user">
+      <span id="user-name" class="muted"></span>
+      <form method="post" action="/logout"><button class="btn btn-ghost" type="submit">Sign out</button></form>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#/" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></a>
+    <a href="#/ask" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Ask AI</span></a>
+    <a href="#/chapters" data-tab="chapters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg><span>Chapters</span></a>
+    <a href="#/medicines" data-tab="medicines"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9v6"/></svg><span>Medicines</span></a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- SEARCH -->
+    <section class="view" id="view-search" aria-labelledby="h-search">
+      <div class="hero">
+        <h1 id="h-search">Find EDLIZ guidance fast</h1>
+        <p class="muted">Search all <span id="stat-sections">…</span> sections of the 9th Essential Medicines List and Standard
+          Treatment Guidelines for Zimbabwe, or ask the AI a clinical question.</p>
+        <form class="bigsearch" role="search" id="main-search">
+          <label for="q" class="sr-only">Search EDLIZ</label>
+          <input id="q" type="search" placeholder="e.g. severe malaria in pregnancy" autocomplete="off" maxlength="200">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="chips" id="quick-topics" aria-label="Common topics"></div>
+      </div>
+      <div id="search-status" class="status" aria-live="polite"></div>
+      <ol id="results" class="results"></ol>
+      <div id="ask-suggest" class="callout" hidden>
+        <p>Want a summarised answer with page references?</p>
+        <button class="btn btn-secondary" id="ask-this" type="button">Ask the AI this question</button>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section class="view" id="view-ask" aria-labelledby="h-ask" hidden>
+      <h1 id="h-ask">Ask EDLIZ AI</h1>
+      <p class="muted">Answers are written only from EDLIZ passages and cite their pages. Always confirm against the guideline text and
+        use clinical judgement. Do not type patient names or ID numbers.</p>
+      <form id="ask-form" class="ask-form">
+        <label for="question" class="sr-only">Your clinical question</label>
+        <textarea id="question" rows="3" maxlength="600" placeholder="e.g. What is the first-line treatment for uncomplicated malaria in a child of 15 kg?" required></textarea>
+        <div class="ask-actions">
+          <span id="ask-remaining" class="muted small"></span>
+          <button class="btn btn-primary" type="submit" id="ask-btn">Ask</button>
+        </div>
+      </form>
+      <div class="chips" id="example-questions" aria-label="Example questions"></div>
+      <div id="ask-status" class="status" aria-live="polite"></div>
+      <article id="answer" class="answer card" hidden>
+        <div class="answer-body" id="answer-body"></div>
+        <h2 class="small-heading">Sources in EDLIZ</h2>
+        <ol id="answer-sources" class="sources"></ol>
+        <p class="fineprint" id="answer-meta"></p>
+      </article>
+    </section>
+
+    <!-- CHAPTERS -->
+    <section class="view" id="view-chapters" aria-labelledby="h-chapters" hidden>
+      <h1 id="h-chapters">Chapters</h1>
+      <ul id="chapter-list" class="grid-list"></ul>
+    </section>
+
+    <section class="view" id="view-chapter" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/chapters">Chapters</a></nav>
+      <h1 id="chapter-title"></h1>
+      <p class="muted" id="chapter-pages"></p>
+      <ol id="section-list" class="section-list"></ol>
+    </section>
+
+    <!-- READER -->
+    <section class="view" id="view-section" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/chapters">Chapters</a> <span aria-hidden="true">›</span> <a id="crumb-chapter" href="#"></a></nav>
+      <article class="reader card">
+        <header class="reader-head">
+          <h1 id="section-title"></h1>
+          <p class="muted" id="section-pages"></p>
+          <div class="reader-tools">
+            <button class="btn btn-secondary btn-sm" id="ask-section" type="button">Ask AI about this section</button>
+            <button class="btn btn-ghost btn-sm" id="text-size" type="button" aria-pressed="false">Larger text</button>
+          </div>
+        </header>
+        <div id="section-text" class="doc-text"></div>
+        <footer class="reader-nav">
+          <a id="prev-section" class="btn btn-ghost" href="#">‹ Previous</a>
+          <a id="next-section" class="btn btn-ghost" href="#">Next ›</a>
+        </footer>
+      </article>
+    </section>
+
+    <section class="view" id="view-page" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/medicines">Medicines</a></nav>
+      <article class="reader card">
+        <header class="reader-head">
+          <h1 id="page-title"></h1>
+          <p class="muted" id="page-chapter"></p>
+        </header>
+        <div id="page-text" class="doc-text"></div>
+        <footer class="reader-nav">
+          <a id="prev-page" class="btn btn-ghost" href="#">‹ Page</a>
+          <a id="next-page" class="btn btn-ghost" href="#">Page ›</a>
+        </footer>
+      </article>
+    </section>
+
+    <!-- MEDICINES -->
+    <section class="view" id="view-medicines" aria-labelledby="h-medicines" hidden>
+      <h1 id="h-medicines">Medicines A–Z</h1>
+      <p class="muted">Where each medicine is mentioned in EDLIZ, and its entry in the Essential Medicines List as printed.
+        Open a medicine to see details; select a page number to read that page.</p>
+      <details class="legend card">
+        <summary>What the codes mean</summary>
+        <dl>
+          <dt>C</dt><dd>Primary health care level; available at all levels of care.</dd>
+          <dt>B</dt><dd>District hospital (secondary) and higher levels; some held at primary care for named patients.</dd>
+          <dt>A</dt><dd>Prescribed at provincial or central hospital level.</dd>
+          <dt>S</dt><dd>Specialist only: needs special expertise and/or diagnostic tests before prescribing.</dd>
+          <dt>V</dt><dd>Vital: lifesaving, or unavailability would cause serious harm.</dd>
+          <dt>E</dt><dd>Essential: second priority; without it there would be major discomfort or irreversible harm.</dd>
+          <dt>N</dt><dd>Necessary: lower priority than V and E.</dd>
+        </dl>
+        <p class="fineprint">Source: EDLIZ 2025, "Level of availability" and "VEN classification", p. 19.</p>
+      </details>
+      <div class="med-filter">
+        <label for="med-q" class="sr-only">Filter medicines</label>
+        <input id="med-q" type="search" placeholder="Filter by name, e.g. amoxicillin" autocomplete="off" maxlength="60">
+      </div>
+      <div class="letters" id="letters" role="group" aria-label="First letter"></div>
+      <ul id="med-list" class="med-list"></ul>
+    </section>
+  </main>
+
+  <footer class="sitefoot">
+    <p><strong>Source:</strong> EDLIZ 2025 — 9th Essential Medicines List and Standard Treatment Guidelines for Zimbabwe, National
+      Medicine and Therapeutics Policy Advisory Committee, Ministry of Health and Child Care. This is an unofficial digital
+      edition for health workers; it does not replace the printed guideline or clinical judgement.</p>
+  </footer>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

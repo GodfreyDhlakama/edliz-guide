@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · EDLIZ Clinical Guide</title>
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body class="login-body">
+  <main class="login-card" aria-labelledby="login-title">
+    <div class="brand brand-lg">
+      <img src="/static/icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1 id="login-title">EDLIZ Clinical Guide</h1>
+        <p class="muted">Essential Medicines List &amp; Standard Treatment Guidelines for Zimbabwe, 2025</p>
+      </div>
+    </div>
+    <div id="login-error" class="alert" role="alert" hidden></div>
+    <form method="post" action="/login" class="stack">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus maxlength="60">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+    <p class="fineprint">For health workers. Access is by invitation while permission to publish EDLIZ online is confirmed with the
+      Ministry of Health and Child Care. Ask your administrator for an account.</p>
+  </main>
+  <script src="/static/login.js?v=3"></script>
+</body>
+</html>
